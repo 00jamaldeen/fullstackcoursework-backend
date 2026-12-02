@@ -19,6 +19,8 @@ app.get('/', (req, res) => {
     res.send('After School Activities API is running!');
 });
 
+app.use('/lessons', lessonsRoutes);
+
 // Start server
 const PORT = process.env.PORT || 3000;
 

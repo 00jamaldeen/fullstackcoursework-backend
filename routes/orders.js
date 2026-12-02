@@ -8,6 +8,11 @@ router.post('/', async (req, res) => {
     try {
         const { name, phone, items, totalPrice } = req.body;
 
+        if (!name || !phone || !Array.isArray(items) || items.length === 0 ||
+            typeof totalPrice !== 'number') {
+            return res.status(400).json({ message: 'Please provide valid order details' });
+        }
+
         const order = {
             name,
             phone,

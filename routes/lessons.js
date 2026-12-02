@@ -43,6 +43,25 @@ router.put('/:id', async (req, res) => {
     }
 });
 
+// SEARCH lessons
+router.get('/search', async (req, res) => {
+    try {
+        const q = req.query.q.toLowerCase();
 
+        const lessons = await getDB().collection('lessons').find().toArray();
+
+        const results = lessons.filter(lesson =>
+            lesson.topic.toLowerCase().includes(q) ||
+            lesson.location.toLowerCase().includes(q) ||
+            String(lesson.price).includes(q) ||
+            String(lesson.space).includes(q)
+        );
+
+        res.json(results);
+
+    } catch (error) {
+        res.status(500).json({ message: 'Search failed' });
+    }
+});
 
 export default router;

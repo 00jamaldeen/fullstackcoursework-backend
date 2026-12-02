@@ -4,6 +4,7 @@ import morgan from 'morgan';
 import lessonsRoutes from './routes/lessons.js';
 import ordersRouter from './routes/orders.js';
 import enrolmentRouter from './routes/enrolment.js';
+import teachersRouter from './routes/teachers.js';
 import { connectDB } from './config/db.js';
 
 const app = express();
@@ -25,6 +26,8 @@ app.use('/lessons', lessonsRoutes);
 app.use('/orders', ordersRouter);
 
 app.use('/enrolment', enrolmentRouter);
+
+app.use('/teachers', teachersRouter);
 
 // Start server
 const PORT = process.env.PORT || 3000;

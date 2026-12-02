@@ -46,7 +46,11 @@ router.put('/:id', async (req, res) => {
 // SEARCH lessons
 router.get('/search', async (req, res) => {
     try {
-        const q = req.query.q.toLowerCase();
+        const q = req.query.q?.toString().trim().toLowerCase();
+
+        if (!q) {
+            return res.status(400).json({ message: 'Please enter a search term' });
+        }
 
         const lessons = await getDB().collection('lessons').find().toArray();
 

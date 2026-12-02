@@ -3,7 +3,7 @@ import cors from 'cors';
 import morgan from 'morgan';
 import lessonsRoutes from './routes/lessons.js';
 import ordersRouter from './routes/orders.js';
-
+import enrolmentRouter from './routes/enrolment.js';
 import { connectDB } from './config/db.js';
 
 const app = express();
@@ -23,6 +23,8 @@ app.get('/', (req, res) => {
 app.use('/lessons', lessonsRoutes);
 
 app.use('/orders', ordersRouter);
+
+app.use('/enrolment', enrolmentRouter);
 
 // Start server
 const PORT = process.env.PORT || 3000;
